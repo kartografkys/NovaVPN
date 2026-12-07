@@ -70,75 +70,151 @@ public class MainActivity extends Activity {
     }
 
     private void buildScreen() {
+        android.widget.ScrollView scroll = new android.widget.ScrollView(this);
+        scroll.setFillViewport(true);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setGravity(Gravity.CENTER);
-        root.setPadding(24, 28, 24, 24);
-        root.setBackgroundColor(background);
+        root.setPadding(dp(20), dp(24), dp(20), dp(24));
+        root.setBackgroundColor(Color.rgb(20, 20, 20));
 
+        LinearLayout header = new LinearLayout(this);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+
+        TextView logo = new TextView(this);
+        logo.setText("И");
+        logo.setTextColor(Color.WHITE);
+        logo.setTextSize(25);
+        logo.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        logo.setGravity(Gravity.CENTER);
+        android.graphics.drawable.GradientDrawable logoBg = new android.graphics.drawable.GradientDrawable();
+        logoBg.setColor(Color.rgb(235, 20, 28));
+        logoBg.setCornerRadius(dp(15));
+        logo.setBackground(logoBg);
+        header.addView(logo, new LinearLayout.LayoutParams(dp(54), dp(54)));
+
+        LinearLayout brand = new LinearLayout(this);
+        brand.setOrientation(LinearLayout.VERTICAL);
+        brand.setPadding(dp(12), 0, 0, 0);
         TextView title = new TextView(this);
         title.setText("ИЗОТОП");
-        title.setTextColor(pink);
-        title.setTextSize(34);
+        title.setTextColor(Color.WHITE);
+        title.setTextSize(24);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        title.setGravity(Gravity.CENTER);
-        root.addView(title);
+        brand.addView(title);
+        TextView version = new TextView(this);
+        version.setText("VPN  •  v2.0");
+        version.setTextColor(Color.GRAY);
+        version.setTextSize(13);
+        brand.addView(version);
+        header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
 
-        TextView subtitle = new TextView(this);
-        subtitle.setText("VPN  •  ТВОЁ СОЕДИНЕНИЕ — ТВОИ ПРАВИЛА");
-        subtitle.setTextColor(cyan);
-        subtitle.setTextSize(11);
-        subtitle.setGravity(Gravity.CENTER);
-        root.addView(subtitle);
+        TextView protocol = chip("WIREGUARD");
+        header.addView(protocol);
+        root.addView(header);
 
-        TextView orb = new TextView(this);
-        orb.setText("◉\n\nWIREGUARD");
-        orb.setTextColor(cyan);
-        orb.setTextSize(27);
-        orb.setGravity(Gravity.CENTER);
-        orb.setBackgroundColor(Color.rgb(25, 8, 24));
-        LinearLayout.LayoutParams orbParams = new LinearLayout.LayoutParams(-1, 0, 1);
-        orbParams.setMargins(0, 24, 0, 18);
-        root.addView(orb, orbParams);
+        LinearLayout mode = new LinearLayout(this);
+        mode.setOrientation(LinearLayout.HORIZONTAL);
+        mode.setPadding(dp(5), dp(5), dp(5), dp(5));
+        mode.setBackground(round(Color.rgb(39, 39, 39), 22));
+        LinearLayout.LayoutParams modeParams = new LinearLayout.LayoutParams(-1, dp(58));
+        modeParams.topMargin = dp(28);
+        root.addView(mode, modeParams);
+
+        TextView allTraffic = new TextView(this);
+        allTraffic.setText("Весь интернет");
+        allTraffic.setTextColor(Color.rgb(25, 25, 25));
+        allTraffic.setTextSize(16);
+        allTraffic.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        allTraffic.setGravity(Gravity.CENTER);
+        allTraffic.setBackground(round(Color.WHITE, 18));
+        mode.addView(allTraffic, new LinearLayout.LayoutParams(0, -1, 1));
+
+        TextView servers = new TextView(this);
+        servers.setText("Мои серверы");
+        servers.setTextColor(Color.LTGRAY);
+        servers.setTextSize(15);
+        servers.setGravity(Gravity.CENTER);
+        mode.addView(servers, new LinearLayout.LayoutParams(0, -1, 1));
 
         status = new TextView(this);
+        status.setText("НЕ ПОДКЛЮЧЕНО");
         status.setTextColor(Color.LTGRAY);
-        status.setTextSize(16);
+        status.setTextSize(14);
+        status.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         status.setGravity(Gravity.CENTER);
-        root.addView(status);
+        LinearLayout.LayoutParams statusParams = new LinearLayout.LayoutParams(-1, -2);
+        statusParams.topMargin = dp(28);
+        root.addView(status, statusParams);
+
+        connectButton = new Button(this);
+        connectButton.setAllCaps(false);
+        connectButton.setTextColor(Color.rgb(225, 15, 25));
+        connectButton.setTextSize(21);
+        connectButton.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        connectButton.setGravity(Gravity.CENTER);
+        connectButton.setBackground(circle(Color.WHITE));
+        connectButton.setOnClickListener(v -> toggleTunnel());
+        LinearLayout.LayoutParams connectParams = new LinearLayout.LayoutParams(dp(300), dp(300));
+        connectParams.gravity = Gravity.CENTER_HORIZONTAL;
+        connectParams.topMargin = dp(18);
+        root.addView(connectButton, connectParams);
 
         profile = new TextView(this);
         profile.setTextColor(Color.WHITE);
-        profile.setTextSize(13);
+        profile.setTextSize(14);
         profile.setGravity(Gravity.CENTER);
-        profile.setPadding(8, 12, 8, 18);
+        profile.setPadding(dp(8), dp(24), dp(8), dp(18));
         root.addView(profile);
 
-        connectButton = new Button(this);
-        connectButton.setTextColor(Color.WHITE);
-        connectButton.setBackgroundTintList(
-                android.content.res.ColorStateList.valueOf(pink));
-        connectButton.setOnClickListener(v -> toggleTunnel());
-        root.addView(connectButton, new LinearLayout.LayoutParams(-1, -2));
-
         Button importButton = new Button(this);
-        importButton.setText("ИМПОРТИРОВАТЬ .CONF");
+        importButton.setText("ИМПОРТИРОВАТЬ КОНФИГ .CONF");
         importButton.setTextColor(Color.WHITE);
-        importButton.setBackgroundTintList(
-                android.content.res.ColorStateList.valueOf(Color.rgb(55, 45, 70)));
+        importButton.setTextSize(15);
+        importButton.setAllCaps(false);
+        importButton.setBackground(round(Color.rgb(42, 42, 42), 28));
         importButton.setOnClickListener(v -> openConfigPicker());
-        LinearLayout.LayoutParams importParams = new LinearLayout.LayoutParams(-1, -2);
-        importParams.topMargin = 10;
-        root.addView(importButton, importParams);
+        root.addView(importButton, new LinearLayout.LayoutParams(-1, dp(58)));
 
-        TextView footer = new TextView(this);
-        footer.setText("\nКОНФИГУРАЦИЯ ХРАНИТСЯ ЛОКАЛЬНО НА УСТРОЙСТВЕ");
-        footer.setTextColor(cyan);
-        footer.setGravity(Gravity.CENTER);
-        footer.setTextSize(10);
-        root.addView(footer);
+        TextView note = new TextView(this);
+        note.setText("Без подписки и рекламы  •  Твой VPN под твоим контролем");
+        note.setTextColor(Color.GRAY);
+        note.setTextSize(11);
+        note.setGravity(Gravity.CENTER);
+        note.setPadding(0, dp(18), 0, 0);
+        root.addView(note);
 
-        setContentView(root);
+        scroll.addView(root);
+        setContentView(scroll);
+    }
+
+    private int dp(int value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    private android.graphics.drawable.GradientDrawable round(int color, int radius) {
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(color);
+        d.setCornerRadius(dp(radius));
+        return d;
+    }
+
+    private android.graphics.drawable.GradientDrawable circle(int color) {
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(color);
+        d.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        return d;
+    }
+
+    private TextView chip(String label) {
+        TextView t = new TextView(this);
+        t.setText(label);
+        t.setTextColor(Color.WHITE);
+        t.setTextSize(10);
+        t.setGravity(Gravity.CENTER);
+        t.setPadding(dp(12), dp(9), dp(12), dp(9));
+        t.setBackground(round(Color.rgb(43, 43, 43), 24));
+        return t;
     }
 
     private void openConfigPicker() {
@@ -275,17 +351,17 @@ public class MainActivity extends Activity {
         if (busy) {
             status.setText("● ПОДКЛЮЧЕНИЕ…");
             status.setTextColor(cyan);
-            connectButton.setText("ПОДОЖДИ…");
+            connectButton.setText("…\\nПОДКЛЮЧЕНИЕ");
             connectButton.setEnabled(false);
         } else if (connected) {
             status.setText("● VPN ПОДКЛЮЧЁН");
             status.setTextColor(Color.rgb(80, 230, 130));
-            connectButton.setText("ОТКЛЮЧИТЬ VPN");
+            connectButton.setText("Ⅱ\\nОТКЛЮЧИТЬ");
             connectButton.setEnabled(true);
         } else {
             status.setText("● НЕ ПОДКЛЮЧЕНО");
             status.setTextColor(Color.LTGRAY);
-            connectButton.setText("ПОДКЛЮЧИТЬ VPN");
+            connectButton.setText("▶\\nПОДКЛЮЧИТЬ");
             connectButton.setEnabled(true);
         }
         refreshProfile();
