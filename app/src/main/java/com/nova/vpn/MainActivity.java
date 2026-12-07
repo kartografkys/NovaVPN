@@ -33,9 +33,9 @@ public class MainActivity extends Activity {
     private static final int REQUEST_VPN_PERMISSION = 201;
     private static final String CONFIG_FILE = "active-wireguard.conf";
 
-    private final int background = Color.rgb(8, 5, 13);
-    private final int pink = Color.rgb(255, 35, 135);
-    private final int cyan = Color.rgb(0, 230, 255);
+    private final int background = Color.rgb(10, 6, 18);
+    private final int pink = Color.rgb(177, 75, 255);
+    private final int cyan = Color.rgb(205, 145, 255);
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     private TextView status;
@@ -75,23 +75,29 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(20), dp(24), dp(20), dp(24));
-        root.setBackgroundColor(Color.rgb(20, 20, 20));
+        root.setBackgroundColor(background);
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setOrientation(LinearLayout.HORIZONTAL);
 
         TextView logo = new TextView(this);
-        logo.setText("И");
+        logo.setText("");
         logo.setTextColor(Color.WHITE);
         logo.setTextSize(25);
         logo.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         logo.setGravity(Gravity.CENTER);
         android.graphics.drawable.GradientDrawable logoBg = new android.graphics.drawable.GradientDrawable();
-        logoBg.setColor(Color.rgb(235, 20, 28));
+        logoBg.setColor(Color.rgb(55, 24, 82));
         logoBg.setCornerRadius(dp(15));
         logo.setBackground(logoBg);
-        header.addView(logo, new LinearLayout.LayoutParams(dp(54), dp(54)));
+        android.widget.ImageView cover = new android.widget.ImageView(this);
+        cover.setImageResource(com.nova.vpn.R.drawable.izotop);
+        cover.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+        cover.setBackground(logoBg);
+        cover.setClipToOutline(true);
+        header.addView(cover, new LinearLayout.LayoutParams(dp(54), dp(54)));
+        
 
         LinearLayout brand = new LinearLayout(this);
         brand.setOrientation(LinearLayout.VERTICAL);
@@ -123,11 +129,11 @@ public class MainActivity extends Activity {
 
         TextView allTraffic = new TextView(this);
         allTraffic.setText("Весь интернет");
-        allTraffic.setTextColor(Color.rgb(25, 25, 25));
+        allTraffic.setTextColor(Color.rgb(35, 18, 50));
         allTraffic.setTextSize(16);
         allTraffic.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         allTraffic.setGravity(Gravity.CENTER);
-        allTraffic.setBackground(round(Color.WHITE, 18));
+        allTraffic.setBackground(round(Color.rgb(194, 130, 255), 18));
         mode.addView(allTraffic, new LinearLayout.LayoutParams(0, -1, 1));
 
         TextView servers = new TextView(this);
@@ -149,7 +155,7 @@ public class MainActivity extends Activity {
 
         connectButton = new Button(this);
         connectButton.setAllCaps(false);
-        connectButton.setTextColor(Color.rgb(225, 15, 25));
+        connectButton.setTextColor(Color.rgb(88, 35, 130));
         connectButton.setTextSize(21);
         connectButton.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         connectButton.setGravity(Gravity.CENTER);
@@ -172,7 +178,7 @@ public class MainActivity extends Activity {
         importButton.setTextColor(Color.WHITE);
         importButton.setTextSize(15);
         importButton.setAllCaps(false);
-        importButton.setBackground(round(Color.rgb(42, 42, 42), 28));
+        importButton.setBackground(round(Color.rgb(42, 25, 58), 28));
         importButton.setOnClickListener(v -> openConfigPicker());
         root.addView(importButton, new LinearLayout.LayoutParams(-1, dp(58)));
 
