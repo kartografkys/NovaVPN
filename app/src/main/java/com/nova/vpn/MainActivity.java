@@ -6,6 +6,9 @@ import android.net.Uri;
 import android.net.VpnService;
 import android.os.Bundle;
 import android.graphics.Color;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Base64;
 import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
@@ -80,6 +83,8 @@ public class MainActivity extends Activity {
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setPadding(dp(16), dp(14), dp(10), dp(14));
+        header.setBackground(round(Color.rgb(22, 12, 34), 24));
 
         LinearLayout brand = new LinearLayout(this);
         brand.setOrientation(LinearLayout.VERTICAL);
@@ -91,32 +96,47 @@ public class MainActivity extends Activity {
         brand.addView(title);
         TextView version = new TextView(this);
         version.setText("VPN  •  v2.0");
-        version.setTextColor(Color.rgb(175, 150, 195));
-        version.setTextSize(13);
+        version.setTextColor(Color.rgb(190, 145, 230));
+        version.setTextSize(14);
         brand.addView(version);
+        TextView protocol = chip("WIREGUARD");
+        LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(-2, -2);
+        chipParams.topMargin = dp(9);
+        brand.addView(protocol, chipParams);
         header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
 
         android.widget.ImageView portrait = new android.widget.ImageView(this);
-        portrait.setImageResource(com.nova.vpn.R.drawable.izotop);
+        try (InputStream asset = getAssets().open("portrait.b64");
+             ByteArrayOutputStream data = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            int n;
+            while ((n = asset.read(buffer)) != -1) data.write(buffer, 0, n);
+            byte[] imageBytes = Base64.decode(data.toByteArray(), Base64.DEFAULT);
+            Bitmap bitmap = BitmapFactory.decodeByteArray(imageBytes, 0, imageBytes.length);
+            portrait.setImageBitmap(bitmap);
+        } catch (Exception ignored) {
+            portrait.setImageResource(com.nova.vpn.R.drawable.izotop);
+        }
         portrait.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
         android.graphics.drawable.GradientDrawable portraitFrame = new android.graphics.drawable.GradientDrawable();
         portraitFrame.setColor(Color.rgb(42, 20, 64));
-        portraitFrame.setCornerRadius(dp(18));
+        portraitFrame.setCornerRadius(dp(20));
         portraitFrame.setStroke(dp(1), Color.rgb(145, 65, 220));
         portrait.setBackground(portraitFrame);
         portrait.setClipToOutline(true);
-        header.addView(portrait, new LinearLayout.LayoutParams(dp(58), dp(66)));
-
-        TextView protocol = chip("WIREGUARD");
-        header.addView(protocol);
-        root.addView(header);
+        LinearLayout.LayoutParams portraitParams = new LinearLayout.LayoutParams(dp(112), dp(92));
+        portraitParams.leftMargin = dp(8);
+        header.addView(portrait, portraitParams);
+        LinearLayout.LayoutParams headerParams = new LinearLayout.LayoutParams(-1, -2);
+        headerParams.bottomMargin = dp(8);
+        root.addView(header, headerParams);
 
         LinearLayout mode = new LinearLayout(this);
         mode.setOrientation(LinearLayout.HORIZONTAL);
         mode.setPadding(dp(5), dp(5), dp(5), dp(5));
         mode.setBackground(round(Color.rgb(31, 19, 43), 22));
         LinearLayout.LayoutParams modeParams = new LinearLayout.LayoutParams(-1, dp(58));
-        modeParams.topMargin = dp(28);
+        modeParams.topMargin = dp(18);
         root.addView(mode, modeParams);
 
         TextView allTraffic = new TextView(this);
@@ -142,24 +162,24 @@ public class MainActivity extends Activity {
         status.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         status.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams statusParams = new LinearLayout.LayoutParams(-1, -2);
-        statusParams.topMargin = dp(28);
+        statusParams.topMargin = dp(22);
         root.addView(status, statusParams);
 
         connectButton = new Button(this);
         connectButton.setAllCaps(false);
         connectButton.setTextColor(Color.WHITE);
-        connectButton.setTextSize(16);
+        connectButton.setTextSize(14);
         connectButton.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         connectButton.setGravity(Gravity.CENTER);
-        connectButton.setBackground(circle(Color.rgb(139, 55, 205)));
+        connectButton.setBackground(circle(Color.rgb(126, 35, 205)));
         connectButton.setMinWidth(0);
         connectButton.setMinHeight(0);
         connectButton.setPadding(dp(8), dp(8), dp(8), dp(8));
-        connectButton.setElevation(dp(8));
+        connectButton.setElevation(dp(12));
         connectButton.setOnClickListener(v -> toggleTunnel());
-        LinearLayout.LayoutParams connectParams = new LinearLayout.LayoutParams(dp(142), dp(142));
+        LinearLayout.LayoutParams connectParams = new LinearLayout.LayoutParams(dp(112), dp(112));
         connectParams.gravity = Gravity.CENTER_HORIZONTAL;
-        connectParams.topMargin = dp(16);
+        connectParams.topMargin = dp(12);
         root.addView(connectButton, connectParams);
 
         profile = new TextView(this);
@@ -172,9 +192,9 @@ public class MainActivity extends Activity {
         Button importButton = new Button(this);
         importButton.setText("ИМПОРТИРОВАТЬ КОНФИГ .CONF");
         importButton.setTextColor(Color.WHITE);
-        importButton.setTextSize(15);
+        importButton.setTextSize(14);
         importButton.setAllCaps(false);
-        importButton.setBackground(round(Color.rgb(57, 29, 82), 22));
+        importButton.setBackground(round(Color.rgb(48, 20, 72), 20));
         importButton.setOnClickListener(v -> openConfigPicker());
         root.addView(importButton, new LinearLayout.LayoutParams(-1, dp(58)));
 
@@ -215,7 +235,7 @@ public class MainActivity extends Activity {
         t.setTextSize(10);
         t.setGravity(Gravity.CENTER);
         t.setPadding(dp(12), dp(9), dp(12), dp(9));
-        t.setBackground(round(Color.rgb(43, 43, 43), 24));
+        t.setBackground(round(Color.rgb(48, 27, 68), 24));
         return t;
     }
 
