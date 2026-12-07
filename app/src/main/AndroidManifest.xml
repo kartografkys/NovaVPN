@@ -5,7 +5,8 @@
     <application
         android:icon="@drawable/izotop"
         android:theme="@android:style/Theme.Material.NoActionBar"
-        android:label="Изотоп VPN"\n        android:allowBackup="false"
+        android:label="Изотоп VPN"
+        android:allowBackup="false"
         android:usesCleartextTraffic="false">
 
         <activity
