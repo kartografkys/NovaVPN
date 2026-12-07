@@ -81,39 +81,31 @@ public class MainActivity extends Activity {
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setOrientation(LinearLayout.HORIZONTAL);
 
-        TextView logo = new TextView(this);
-        logo.setText("");
-        logo.setTextColor(Color.WHITE);
-        logo.setTextSize(25);
-        logo.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        logo.setGravity(Gravity.CENTER);
-        android.graphics.drawable.GradientDrawable logoBg = new android.graphics.drawable.GradientDrawable();
-        logoBg.setColor(Color.rgb(55, 24, 82));
-        logoBg.setCornerRadius(dp(15));
-        logo.setBackground(logoBg);
-        android.widget.ImageView cover = new android.widget.ImageView(this);
-        cover.setImageResource(com.nova.vpn.R.drawable.izotop);
-        cover.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
-        cover.setBackground(logoBg);
-        cover.setClipToOutline(true);
-        header.addView(cover, new LinearLayout.LayoutParams(dp(54), dp(54)));
-        
-
         LinearLayout brand = new LinearLayout(this);
         brand.setOrientation(LinearLayout.VERTICAL);
-        brand.setPadding(dp(12), 0, 0, 0);
         TextView title = new TextView(this);
         title.setText("ИЗОТОП");
         title.setTextColor(Color.WHITE);
-        title.setTextSize(24);
+        title.setTextSize(25);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         brand.addView(title);
         TextView version = new TextView(this);
         version.setText("VPN  •  v2.0");
-        version.setTextColor(Color.GRAY);
+        version.setTextColor(Color.rgb(175, 150, 195));
         version.setTextSize(13);
         brand.addView(version);
         header.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
+
+        android.widget.ImageView portrait = new android.widget.ImageView(this);
+        portrait.setImageResource(com.nova.vpn.R.drawable.izotop);
+        portrait.setScaleType(android.widget.ImageView.ScaleType.CENTER_CROP);
+        android.graphics.drawable.GradientDrawable portraitFrame = new android.graphics.drawable.GradientDrawable();
+        portraitFrame.setColor(Color.rgb(42, 20, 64));
+        portraitFrame.setCornerRadius(dp(18));
+        portraitFrame.setStroke(dp(1), Color.rgb(145, 65, 220));
+        portrait.setBackground(portraitFrame);
+        portrait.setClipToOutline(true);
+        header.addView(portrait, new LinearLayout.LayoutParams(dp(58), dp(66)));
 
         TextView protocol = chip("WIREGUARD");
         header.addView(protocol);
@@ -122,7 +114,7 @@ public class MainActivity extends Activity {
         LinearLayout mode = new LinearLayout(this);
         mode.setOrientation(LinearLayout.HORIZONTAL);
         mode.setPadding(dp(5), dp(5), dp(5), dp(5));
-        mode.setBackground(round(Color.rgb(39, 39, 39), 22));
+        mode.setBackground(round(Color.rgb(31, 19, 43), 22));
         LinearLayout.LayoutParams modeParams = new LinearLayout.LayoutParams(-1, dp(58));
         modeParams.topMargin = dp(28);
         root.addView(mode, modeParams);
@@ -133,7 +125,7 @@ public class MainActivity extends Activity {
         allTraffic.setTextSize(16);
         allTraffic.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         allTraffic.setGravity(Gravity.CENTER);
-        allTraffic.setBackground(round(Color.rgb(194, 130, 255), 18));
+        allTraffic.setBackground(round(Color.rgb(164, 83, 235), 18));
         mode.addView(allTraffic, new LinearLayout.LayoutParams(0, -1, 1));
 
         TextView servers = new TextView(this);
@@ -156,25 +148,25 @@ public class MainActivity extends Activity {
         connectButton = new Button(this);
         connectButton.setAllCaps(false);
         connectButton.setTextColor(Color.WHITE);
-        connectButton.setTextSize(21);
+        connectButton.setTextSize(16);
         connectButton.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         connectButton.setGravity(Gravity.CENTER);
         connectButton.setBackground(circle(Color.rgb(139, 55, 205)));
         connectButton.setMinWidth(0);
         connectButton.setMinHeight(0);
-        connectButton.setPadding(dp(18), dp(18), dp(18), dp(18));
+        connectButton.setPadding(dp(8), dp(8), dp(8), dp(8));
         connectButton.setElevation(dp(8));
         connectButton.setOnClickListener(v -> toggleTunnel());
-        LinearLayout.LayoutParams connectParams = new LinearLayout.LayoutParams(dp(300), dp(300));
+        LinearLayout.LayoutParams connectParams = new LinearLayout.LayoutParams(dp(142), dp(142));
         connectParams.gravity = Gravity.CENTER_HORIZONTAL;
-        connectParams.topMargin = dp(18);
+        connectParams.topMargin = dp(16);
         root.addView(connectButton, connectParams);
 
         profile = new TextView(this);
         profile.setTextColor(Color.WHITE);
         profile.setTextSize(14);
         profile.setGravity(Gravity.CENTER);
-        profile.setPadding(dp(8), dp(24), dp(8), dp(18));
+        profile.setPadding(dp(8), dp(18), dp(8), dp(16));
         root.addView(profile);
 
         Button importButton = new Button(this);
@@ -182,7 +174,7 @@ public class MainActivity extends Activity {
         importButton.setTextColor(Color.WHITE);
         importButton.setTextSize(15);
         importButton.setAllCaps(false);
-        importButton.setBackground(round(Color.rgb(42, 25, 58), 28));
+        importButton.setBackground(round(Color.rgb(57, 29, 82), 22));
         importButton.setOnClickListener(v -> openConfigPicker());
         root.addView(importButton, new LinearLayout.LayoutParams(-1, dp(58)));
 
