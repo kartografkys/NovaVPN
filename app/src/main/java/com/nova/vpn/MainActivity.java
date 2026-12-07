@@ -155,11 +155,15 @@ public class MainActivity extends Activity {
 
         connectButton = new Button(this);
         connectButton.setAllCaps(false);
-        connectButton.setTextColor(Color.rgb(88, 35, 130));
+        connectButton.setTextColor(Color.WHITE);
         connectButton.setTextSize(21);
         connectButton.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         connectButton.setGravity(Gravity.CENTER);
-        connectButton.setBackground(circle(Color.WHITE));
+        connectButton.setBackground(circle(Color.rgb(139, 55, 205)));
+        connectButton.setMinWidth(0);
+        connectButton.setMinHeight(0);
+        connectButton.setPadding(dp(18), dp(18), dp(18), dp(18));
+        connectButton.setElevation(dp(8));
         connectButton.setOnClickListener(v -> toggleTunnel());
         LinearLayout.LayoutParams connectParams = new LinearLayout.LayoutParams(dp(300), dp(300));
         connectParams.gravity = Gravity.CENTER_HORIZONTAL;
@@ -357,17 +361,17 @@ public class MainActivity extends Activity {
         if (busy) {
             status.setText("● ПОДКЛЮЧЕНИЕ…");
             status.setTextColor(cyan);
-            connectButton.setText("…\\nПОДКЛЮЧЕНИЕ");
+            connectButton.setText("…\nПОДКЛЮЧЕНИЕ");
             connectButton.setEnabled(false);
         } else if (connected) {
             status.setText("● VPN ПОДКЛЮЧЁН");
             status.setTextColor(Color.rgb(80, 230, 130));
-            connectButton.setText("Ⅱ\\nОТКЛЮЧИТЬ");
+            connectButton.setText("Ⅱ\nОТКЛЮЧИТЬ");
             connectButton.setEnabled(true);
         } else {
             status.setText("● НЕ ПОДКЛЮЧЕНО");
             status.setTextColor(Color.LTGRAY);
-            connectButton.setText("▶\\nПОДКЛЮЧИТЬ");
+            connectButton.setText("▶\nПОДКЛЮЧИТЬ");
             connectButton.setEnabled(true);
         }
         refreshProfile();
